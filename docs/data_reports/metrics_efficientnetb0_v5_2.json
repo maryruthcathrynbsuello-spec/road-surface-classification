@@ -1,0 +1,110 @@
+{
+  "val": {
+    "accuracy": 0.7101769911504425,
+    "report": {
+      "crack": {
+        "precision": 0.8524590163934426,
+        "recall": 0.8813559322033898,
+        "f1-score": 0.8666666666666667,
+        "support": 118.0
+      },
+      "damaged_asphalt": {
+        "precision": 0.6891891891891891,
+        "recall": 0.45132743362831856,
+        "f1-score": 0.5454545454545454,
+        "support": 113.0
+      },
+      "normal": {
+        "precision": 0.6623376623376623,
+        "recall": 0.7611940298507462,
+        "f1-score": 0.7083333333333334,
+        "support": 67.0
+      },
+      "open_manhole": {
+        "precision": 0.8,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.8421052631578947,
+        "support": 9.0
+      },
+      "pothole": {
+        "precision": 0.43820224719101125,
+        "recall": 0.5735294117647058,
+        "f1-score": 0.4968152866242038,
+        "support": 68.0
+      },
+      "water-filled_pothole": {
+        "precision": 0.85,
+        "recall": 0.8831168831168831,
+        "f1-score": 0.8662420382165605,
+        "support": 77.0
+      },
+      "accuracy": 0.7101769911504425,
+      "macro avg": {
+        "precision": 0.7153646858518842,
+        "recall": 0.7399020965754888,
+        "f1-score": 0.7209361889088673,
+        "support": 452.0
+      },
+      "weighted avg": {
+        "precision": 0.7196745984478247,
+        "recall": 0.7101769911504425,
+        "f1-score": 0.7066911226502338,
+        "support": 452.0
+      }
+    }
+  },
+  "test": {
+    "accuracy": 0.6848958333333334,
+    "report": {
+      "crack": {
+        "precision": 0.6136363636363636,
+        "recall": 0.8059701492537313,
+        "f1-score": 0.6967741935483871,
+        "support": 67.0
+      },
+      "damaged_asphalt": {
+        "precision": 0.676056338028169,
+        "recall": 0.46153846153846156,
+        "f1-score": 0.5485714285714286,
+        "support": 104.0
+      },
+      "normal": {
+        "precision": 0.7592592592592593,
+        "recall": 0.6949152542372882,
+        "f1-score": 0.7256637168141593,
+        "support": 59.0
+      },
+      "open_manhole": {
+        "precision": 0.9,
+        "recall": 0.8181818181818182,
+        "f1-score": 0.8571428571428571,
+        "support": 11.0
+      },
+      "pothole": {
+        "precision": 0.5217391304347826,
+        "recall": 0.5806451612903226,
+        "f1-score": 0.549618320610687,
+        "support": 62.0
+      },
+      "water-filled_pothole": {
+        "precision": 0.8152173913043478,
+        "recall": 0.9259259259259259,
+        "f1-score": 0.8670520231213873,
+        "support": 81.0
+      },
+      "accuracy": 0.6848958333333334,
+      "macro avg": {
+        "precision": 0.7143180804438204,
+        "recall": 0.7145294617379246,
+        "f1-score": 0.7074704233014844,
+        "support": 384.0
+      },
+      "weighted avg": {
+        "precision": 0.688802673430914,
+        "recall": 0.6848958333333334,
+        "f1-score": 0.6778270312772716,
+        "support": 384.0
+      }
+    }
+  }
+}

@@ -17,12 +17,6 @@ def render_sidebar():
         ),
 
         st.Page(
-            "views/dataset_overview.py", 
-            title="Dataset Overview",
-            icon=":material/dataset:"
-        ),
-
-        st.Page(
             "views/upload.py", 
             title="Upload",
             icon=":material/upload:"

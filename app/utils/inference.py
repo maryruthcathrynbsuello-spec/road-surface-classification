@@ -20,7 +20,7 @@ except Exception:                       # pragma: no cover
 
 APP_DIR = Path(__file__).resolve().parent.parent
 MODEL_DIR = APP_DIR / 'models'
-MODEL_PATH = MODEL_DIR / 'efficientnetb0_v4.keras'
+MODEL_PATH = MODEL_DIR / 'efficientnetb0_v5_2.keras'
 CONFIG_PATH = MODEL_DIR / 'preprocessing_config.json'
 
 # ---------- easy-to-change settings ----------

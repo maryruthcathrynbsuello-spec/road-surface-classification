@@ -420,5 +420,527 @@
       ]
     ],
     "action": "The depth is hidden by the water. Treat it like a pothole and consider reporting it."
+  },
+  {
+    "id": "9c2ceda37ed24a56a0a6f42c043e403f",
+    "time": "2026-11-19 20:44:46",
+    "file_name": "normal road.jpg",
+    "confidence": 61.3,
+    "labels": [
+      "Not recognized"
+    ],
+    "status": "Needs review",
+    "image": "9c2ceda37ed24a56a0a6f42c043e403f.jpg",
+    "recognized": false,
+    "best_guess": "normal",
+    "threshold": 95.0,
+    "top3": [
+      [
+        "normal",
+        61.3
+      ],
+      [
+        "damaged_asphalt",
+        16.0
+      ],
+      [
+        "water-filled_pothole",
+        11.7
+      ]
+    ],
+    "action": null
+  },
+  {
+    "id": "d8b921181f334a358ea8fa5e3bc350ff",
+    "time": "2026-11-19 20:44:46",
+    "file_name": "Waterfilled pothole_test 3.jpg",
+    "confidence": 100.0,
+    "labels": [
+      "water-filled_pothole"
+    ],
+    "status": "OK",
+    "image": "d8b921181f334a358ea8fa5e3bc350ff.jpg",
+    "recognized": true,
+    "best_guess": "water-filled_pothole",
+    "threshold": 95.0,
+    "top3": [
+      [
+        "water-filled_pothole",
+        100.0
+      ],
+      [
+        "pothole",
+        0.0
+      ],
+      [
+        "normal",
+        0.0
+      ]
+    ],
+    "action": "The depth is hidden by the water. Treat it like a pothole and consider reporting it."
+  },
+  {
+    "id": "6d4cf5e9895c4727af13c55c956262e2",
+    "time": "2026-11-19 20:44:46",
+    "file_name": "OpenManhole_test 3.jpg",
+    "confidence": 53.8,
+    "labels": [
+      "Not recognized"
+    ],
+    "status": "Needs review",
+    "image": "6d4cf5e9895c4727af13c55c956262e2.jpg",
+    "recognized": false,
+    "best_guess": "normal",
+    "threshold": 95.0,
+    "top3": [
+      [
+        "normal",
+        53.8
+      ],
+      [
+        "open_manhole",
+        37.8
+      ],
+      [
+        "crack",
+        4.1
+      ]
+    ],
+    "action": null
+  },
+  {
+    "id": "7403dd145c0b47ca8c1b1365292dd3a4",
+    "time": "2026-11-19 20:44:46",
+    "file_name": "crack_test 3.jpg",
+    "confidence": 43.9,
+    "labels": [
+      "Not recognized"
+    ],
+    "status": "Needs review",
+    "image": "7403dd145c0b47ca8c1b1365292dd3a4.jpg",
+    "recognized": false,
+    "best_guess": "crack",
+    "threshold": 95.0,
+    "top3": [
+      [
+        "crack",
+        43.9
+      ],
+      [
+        "damaged_asphalt",
+        31.3
+      ],
+      [
+        "pothole",
+        22.2
+      ]
+    ],
+    "action": null
+  },
+  {
+    "id": "136467afc1a64aa98a1a3391deaf6bee",
+    "time": "2026-11-19 20:44:46",
+    "file_name": "damagedAsphalt_test 3.jpg",
+    "confidence": 54.0,
+    "labels": [
+      "Not recognized"
+    ],
+    "status": "Needs review",
+    "image": "136467afc1a64aa98a1a3391deaf6bee.jpg",
+    "recognized": false,
+    "best_guess": "crack",
+    "threshold": 95.0,
+    "top3": [
+      [
+        "crack",
+        54.0
+      ],
+      [
+        "damaged_asphalt",
+        23.0
+      ],
+      [
+        "water-filled_pothole",
+        10.4
+      ]
+    ],
+    "action": null
+  },
+  {
+    "id": "640886cb38754e31b8f660487572ecf4",
+    "time": "2026-11-19 20:44:46",
+    "file_name": "pothole_ test 3.jpg",
+    "confidence": 51.5,
+    "labels": [
+      "Not recognized"
+    ],
+    "status": "Needs review",
+    "image": "640886cb38754e31b8f660487572ecf4.jpg",
+    "recognized": false,
+    "best_guess": "pothole",
+    "threshold": 95.0,
+    "top3": [
+      [
+        "pothole",
+        51.5
+      ],
+      [
+        "damaged_asphalt",
+        28.1
+      ],
+      [
+        "water-filled_pothole",
+        9.5
+      ]
+    ],
+    "action": null
+  },
+  {
+    "id": "9f6d3aedfa594087b9636e34ebcb1458",
+    "time": "2026-11-19 20:46:58",
+    "file_name": "Waterfilled pothole_test 3.jpg",
+    "confidence": 100.0,
+    "labels": [
+      "water-filled_pothole"
+    ],
+    "status": "OK",
+    "image": "9f6d3aedfa594087b9636e34ebcb1458.jpg",
+    "recognized": true,
+    "best_guess": "water-filled_pothole",
+    "threshold": 10.0,
+    "top3": [
+      [
+        "water-filled_pothole",
+        100.0
+      ],
+      [
+        "pothole",
+        0.0
+      ],
+      [
+        "normal",
+        0.0
+      ]
+    ],
+    "action": "The depth is hidden by the water. Treat it like a pothole and consider reporting it."
+  },
+  {
+    "id": "7a4e02a7257a4418a2cb014d5bc57d60",
+    "time": "2026-11-19 20:46:58",
+    "file_name": "OpenManhole_test 3.jpg",
+    "confidence": 53.8,
+    "labels": [
+      "normal"
+    ],
+    "status": "OK",
+    "image": "7a4e02a7257a4418a2cb014d5bc57d60.jpg",
+    "recognized": true,
+    "best_guess": "normal",
+    "threshold": 10.0,
+    "top3": [
+      [
+        "normal",
+        53.8
+      ],
+      [
+        "open_manhole",
+        37.8
+      ],
+      [
+        "crack",
+        4.1
+      ]
+    ],
+    "action": "No defect recognized in this photo."
+  },
+  {
+    "id": "8881b114ec7d430a874332e15175b094",
+    "time": "2026-11-19 20:46:58",
+    "file_name": "crack_test 3.jpg",
+    "confidence": 43.9,
+    "labels": [
+      "crack"
+    ],
+    "status": "OK",
+    "image": "8881b114ec7d430a874332e15175b094.jpg",
+    "recognized": true,
+    "best_guess": "crack",
+    "threshold": 10.0,
+    "top3": [
+      [
+        "crack",
+        43.9
+      ],
+      [
+        "damaged_asphalt",
+        31.3
+      ],
+      [
+        "pothole",
+        22.2
+      ]
+    ],
+    "action": "Cracks can be monitored. Report them if they are wide or spreading."
+  },
+  {
+    "id": "3740efee2c674839bb2cba98cac0581b",
+    "time": "2026-11-19 20:46:58",
+    "file_name": "damagedAsphalt_test 3.jpg",
+    "confidence": 54.0,
+    "labels": [
+      "crack"
+    ],
+    "status": "OK",
+    "image": "3740efee2c674839bb2cba98cac0581b.jpg",
+    "recognized": true,
+    "best_guess": "crack",
+    "threshold": 10.0,
+    "top3": [
+      [
+        "crack",
+        54.0
+      ],
+      [
+        "damaged_asphalt",
+        23.0
+      ],
+      [
+        "water-filled_pothole",
+        10.4
+      ]
+    ],
+    "action": "Cracks can be monitored. Report them if they are wide or spreading."
+  },
+  {
+    "id": "180661c8b4f24e09acf3a9070e3f1c66",
+    "time": "2026-11-19 20:46:58",
+    "file_name": "pothole_ test 3.jpg",
+    "confidence": 51.5,
+    "labels": [
+      "pothole"
+    ],
+    "status": "OK",
+    "image": "180661c8b4f24e09acf3a9070e3f1c66.jpg",
+    "recognized": true,
+    "best_guess": "pothole",
+    "threshold": 10.0,
+    "top3": [
+      [
+        "pothole",
+        51.5
+      ],
+      [
+        "damaged_asphalt",
+        28.1
+      ],
+      [
+        "water-filled_pothole",
+        9.5
+      ]
+    ],
+    "action": "Consider reporting this to your local roads authority."
+  },
+  {
+    "id": "0f9b145a3d314672aed0e69b74a3888c",
+    "time": "2026-11-19 20:46:58",
+    "file_name": "normal road.jpg",
+    "confidence": 61.3,
+    "labels": [
+      "normal"
+    ],
+    "status": "OK",
+    "image": "0f9b145a3d314672aed0e69b74a3888c.jpg",
+    "recognized": true,
+    "best_guess": "normal",
+    "threshold": 10.0,
+    "top3": [
+      [
+        "normal",
+        61.3
+      ],
+      [
+        "damaged_asphalt",
+        16.0
+      ],
+      [
+        "water-filled_pothole",
+        11.7
+      ]
+    ],
+    "action": "No defect recognized in this photo."
+  },
+  {
+    "id": "b47a8ac358b44468b9e10321b5344a95",
+    "time": "2026-11-19 20:50:29",
+    "file_name": "normal road.jpg",
+    "confidence": 61.3,
+    "labels": [
+      "normal"
+    ],
+    "status": "OK",
+    "image": "b47a8ac358b44468b9e10321b5344a95.jpg",
+    "recognized": true,
+    "best_guess": "normal",
+    "threshold": 10.0,
+    "top3": [
+      [
+        "normal",
+        61.3
+      ],
+      [
+        "damaged_asphalt",
+        16.0
+      ],
+      [
+        "water-filled_pothole",
+        11.7
+      ]
+    ],
+    "action": "No defect recognized in this photo."
+  },
+  {
+    "id": "f658388ec2b64b75a488830a7025d25f",
+    "time": "2026-11-19 20:50:29",
+    "file_name": "Waterfilled pothole_test 3.jpg",
+    "confidence": 100.0,
+    "labels": [
+      "water-filled_pothole"
+    ],
+    "status": "OK",
+    "image": "f658388ec2b64b75a488830a7025d25f.jpg",
+    "recognized": true,
+    "best_guess": "water-filled_pothole",
+    "threshold": 10.0,
+    "top3": [
+      [
+        "water-filled_pothole",
+        100.0
+      ],
+      [
+        "pothole",
+        0.0
+      ],
+      [
+        "normal",
+        0.0
+      ]
+    ],
+    "action": "The depth is hidden by the water. Treat it like a pothole and consider reporting it."
+  },
+  {
+    "id": "d806387b2a574eaf9afb6478f755ef55",
+    "time": "2026-11-19 20:50:29",
+    "file_name": "OpenManhole_test 3.jpg",
+    "confidence": 53.8,
+    "labels": [
+      "normal"
+    ],
+    "status": "OK",
+    "image": "d806387b2a574eaf9afb6478f755ef55.jpg",
+    "recognized": true,
+    "best_guess": "normal",
+    "threshold": 10.0,
+    "top3": [
+      [
+        "normal",
+        53.8
+      ],
+      [
+        "open_manhole",
+        37.8
+      ],
+      [
+        "crack",
+        4.1
+      ]
+    ],
+    "action": "No defect recognized in this photo."
+  },
+  {
+    "id": "2abafde800f241a5bbdcfc610100e0d6",
+    "time": "2026-11-19 20:50:29",
+    "file_name": "crack_test 3.jpg",
+    "confidence": 43.9,
+    "labels": [
+      "crack"
+    ],
+    "status": "OK",
+    "image": "2abafde800f241a5bbdcfc610100e0d6.jpg",
+    "recognized": true,
+    "best_guess": "crack",
+    "threshold": 10.0,
+    "top3": [
+      [
+        "crack",
+        43.9
+      ],
+      [
+        "damaged_asphalt",
+        31.3
+      ],
+      [
+        "pothole",
+        22.2
+      ]
+    ],
+    "action": "Cracks can be monitored. Report them if they are wide or spreading."
+  },
+  {
+    "id": "405abe2139db43ac9255f1c21f3110c9",
+    "time": "2026-11-19 20:50:29",
+    "file_name": "damagedAsphalt_test 3.jpg",
+    "confidence": 54.0,
+    "labels": [
+      "crack"
+    ],
+    "status": "OK",
+    "image": "405abe2139db43ac9255f1c21f3110c9.jpg",
+    "recognized": true,
+    "best_guess": "crack",
+    "threshold": 10.0,
+    "top3": [
+      [
+        "crack",
+        54.0
+      ],
+      [
+        "damaged_asphalt",
+        23.0
+      ],
+      [
+        "water-filled_pothole",
+        10.4
+      ]
+    ],
+    "action": "Cracks can be monitored. Report them if they are wide or spreading."
+  },
+  {
+    "id": "45e05c49d5fd471580ae42dea924efec",
+    "time": "2026-11-19 20:50:29",
+    "file_name": "pothole_ test 3.jpg",
+    "confidence": 51.5,
+    "labels": [
+      "pothole"
+    ],
+    "status": "OK",
+    "image": "45e05c49d5fd471580ae42dea924efec.jpg",
+    "recognized": true,
+    "best_guess": "pothole",
+    "threshold": 10.0,
+    "top3": [
+      [
+        "pothole",
+        51.5
+      ],
+      [
+        "damaged_asphalt",
+        28.1
+      ],
+      [
+        "water-filled_pothole",
+        9.5
+      ]
+    ],
+    "action": "Consider reporting this to your local roads authority."
   }
 ]
