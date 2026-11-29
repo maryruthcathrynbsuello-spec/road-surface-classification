@@ -3,17 +3,18 @@ import streamlit as st
 def render_sidebar():
     pages = [
 
-        st.Page(
-            "views/dashboard.py", 
-            title="Dashboard", 
-            icon=":material/dashboard:",
-            default=True
-        ),
-
+       
         st.Page(
             "views/about.py", 
             title="About", 
             icon=":material/info:"
+        ),
+
+        st.Page(
+                "views/dashboard.py", 
+                title="Dashboard", 
+                icon=":material/dashboard:",
+                default=True
         ),
 
         st.Page(

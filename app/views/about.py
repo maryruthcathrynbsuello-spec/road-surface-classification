@@ -70,7 +70,7 @@ DATASET_CITATION = "Moni, K., Ahmed, T., Das, N., Ripa, M. T. A., Saha, S. K., S
 
 TEAM = [
     {"name": "Mary Ruth Cathryn Suello", "role": "Backend Developer", "photo": "app/assets/suello.jpg"},
-    {"name": "Jhiro Bautista", "role": "Frontend Developer", "photo": "app/assets/bbm.jpg"},
+    {"name": "Jhiro Bautista", "role": "Frontend Developer", "photo": "app/assets/bautista.png"},
     {"name": "Elicxia Geighñel Mistica", "role": "Frontend Developer", "photo": "app/assets/mistica.png"},
 ]
 
