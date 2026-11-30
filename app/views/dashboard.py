@@ -174,27 +174,76 @@ if comp is not None:
                 "Macro F1", min_value=0.0, max_value=1.0, format="%.2f"),
         })
 
+
 st.subheader("Prediction History")
-history, class_col, hist_err = load_prediction_history()
+
+import json
+
+from pathlib import Path
+
+history_file = Path(__file__).resolve().parent / "history.json"
+
 with st.container(border=True):
-    if hist_err:
-        st.error(hist_err)
-    if history is None:
-        h1, h2 = st.columns(2)
-        h1.metric("Total Predictions", 0)
-        h2.metric("Classes Seen", 0)
-        st.info("No predictions yet. Class counts will appear here once images "
-                "have been classified.")
+    if not history_file.exists():
+        st.metric("Total Predictions", 0)
+        st.metric("Classes Seen", 0)
+        st.info("No prediction history found.")
+
     else:
-        h1, h2 = st.columns(2)
-        h1.metric("Total Predictions", f"{len(history):,}")
-        if class_col is None:
-            h2.metric("Classes Seen", "—")
-            st.warning("The history file has no class column I recognise. "
-                       f"Columns found: {', '.join(map(str, history.columns))}.")
-        else:
-            counts = history[class_col].value_counts()
-            counts.index = [pretty(c) for c in counts.index]
-            h2.metric("Classes Seen", len(counts))
-            st.markdown("**Predictions per class**")
-            st.bar_chart(counts)
+        try:
+            with open(history_file, "r", encoding="utf-8") as file:
+                records = json.load(file)
+
+            if isinstance(records, dict):
+                records = records.get(
+                    "history",
+                    records.get("predictions", records.get("data", []))
+                )
+
+            history = pd.DataFrame(records)
+
+            st.metric("Total Predictions", len(history))
+
+            if "labels" in history.columns:
+                classes = []
+
+                for labels in history["labels"]:
+                    if isinstance(labels, list):
+                        classes.extend(labels)
+                    elif isinstance(labels, str) and labels.strip():
+                        classes.append(labels.strip())
+
+            else:
+                class_column = next(
+                    (col for col in [
+                        "predicted_class",
+                        "predicted_label",
+                        "prediction",
+                        "label",
+                        "class"
+                    ] if col in history.columns),
+                    None
+                )
+
+                classes = (
+                    history[class_column].dropna().astype(str).tolist()
+                    if class_column else []
+                )
+
+            classes = [
+                c.strip() for c in classes
+                if c.strip() and c.strip().lower() != "not recognized"
+            ]
+
+            counts = pd.Series(classes).value_counts()
+
+            st.metric("Classes Seen", len(counts))
+
+            if not counts.empty:
+                st.markdown("**Predictions per class**")
+                st.bar_chart(counts)
+            else:
+                st.info("No recognized classes recorded yet.")
+
+        except Exception as e:
+            st.error(f"Error loading prediction history: {e}")
