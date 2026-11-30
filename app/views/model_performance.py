@@ -1,19 +1,16 @@
 import sys
 from pathlib import Path
-
-import pandas as pd
 import streamlit as st
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 from utils.results_loader import (  # noqa: E402
-    FIG_DIR, MODEL_NAME, comparison_table, find_figure, metrics_path,
-    model_label, setup_text, summary,
+    metrics_path, model_label, summary,
 )
 
 try:
     st.set_page_config(page_title="Model Performance", layout="wide")
 except Exception:
-    pass  
+    pass
 
 
 def waiting(what, hint):
@@ -36,7 +33,7 @@ def score_config(columns):
 MAIN_FILE = metrics_path()
 main = summary(MAIN_FILE, "test")
 chosen_label = model_label(MAIN_FILE.stem)
-split = main["label"]                      
+split = main["label"]
 split_word = f"{split} " if split else ""
 
 st.title("Model Performance")
@@ -52,7 +49,7 @@ elif main["accuracy"] is None or main["macro_f1"] is None:
     with st.expander("Show the file contents"):
         st.json(main["data"], expanded=1)
 
-st.subheader(f"1. Headline Numbers ({split} Set)" if split else "1. Headline Numbers")
+st.subheader(f"Headline Numbers ({split} Set)" if split else "Headline Numbers")
 h1, h2, h3 = st.columns(3)
 h1.metric(f"{split_word}Accuracy",
           f"{main['accuracy']:.1%}" if main["accuracy"] is not None else "—")
@@ -72,7 +69,7 @@ elif split == "Test":
     st.caption("These numbers come from the test set: images the model never "
                "saw during training or tuning.")
 
-st.subheader("2. Per-Class Results")
+st.subheader("Per-Class Results")
 pc = main["per_class"]
 if pc is not None:
     shown = pc.dropna(axis=1, how="all")
@@ -86,113 +83,5 @@ if pc is not None:
         weak = shown["F1"].idxmin()
         st.caption(f"Weakest class by F1: **{weak}** "
                    f"({shown['F1'].min():.2f}).")
-    missing = [c for c in ["Precision", "Recall", "Test images"] if c not in shown.columns]
-    if missing:
-        st.caption("This metrics file does not include: " + ", ".join(missing) + ".")
-    if "Test images" in shown.columns:
-        small = [c for c, n in shown["Test images"].items() if pd.notna(n) and n < 30]
-        if small:
-            st.warning("Few images for: **" + ", ".join(small) + "**. "
-                       "Their scores are noisy: one wrong prediction changes them a lot.")
 else:
     waiting("The per-class table", "It needs per-class scores in the metrics file.")
-
-st.subheader("3. Confusion Matrix")
-left, right = st.columns([3, 2])
-with left:
-    cm_path = find_figure(f"{MODEL_NAME}_test_confusion*.png", "*test_confusion*.png")
-    if cm_path:
-        st.image(str(cm_path))
-        st.caption("Test set, row-normalized: each row adds up to 1. The diagonal "
-                   "is the share of each true class that was predicted correctly.")
-    else:
-        waiting("The confusion matrix", "Save it to `docs/figures/` as "
-                f"`{MODEL_NAME}_test_confusion.png`.")
-with right:
-    st.markdown("**What to look for**")
-    st.markdown(
-        "- The diagonal is correct predictions; values off the diagonal are mistakes.\n"
-        "- Look at which classes get mixed up, especially **crack vs damaged "
-        "asphalt** and **pothole vs damaged asphalt**.\n"
-        "- A low diagonal value means the model often misses that class."
-    )
-
-st.subheader("4. Model Comparison (Validation Scores)")
-comp = comparison_table()
-if comp is not None:
-    st.dataframe(comp, column_config={
-        "Accuracy": st.column_config.ProgressColumn(
-            "Accuracy", min_value=0.0, max_value=1.0, format="%.2f"),
-        "Macro F1": st.column_config.ProgressColumn(
-            "Macro F1", min_value=0.0, max_value=1.0, format="%.2f"),
-    })
-    st.bar_chart(comp)
-    st.caption("Scores are read from each model's `metrics_*.json` file in "
-               "`docs/data_reports/`.")
-    best = comp["Macro F1"].idxmax()
-    if len(comp) > 1:
-        if best == chosen_label:
-            st.success(f"Chosen model: **{chosen_label}**. It has the highest "
-                       "macro F1 of the models compared.")
-        else:
-            st.info(f"Chosen model: **{chosen_label}**. Note: **{best}** has a "
-                    "higher macro F1 in these files.")
-else:
-    waiting("The model comparison", "It needs `metrics_*.json` files with "
-            "accuracy and macro F1 in `docs/data_reports/`.")
-
-st.subheader("5. Learning Curves (Chosen Model)")
-curves = find_figure(f"{MODEL_NAME}*curve*.png", f"{MODEL_NAME}*history*.png",
-                     "*learning_curve*.png", "*training_curve*.png")
-if curves:
-    st.image(str(curves))
-    st.caption("Train vs validation accuracy and loss. The dashed line marks "
-               "where fine-tuning starts. A growing gap between train and "
-               "validation means overfitting.")
-else:
-    waiting("The learning curves", "Save the accuracy/loss figure to "
-            f"`docs/figures/` as `{MODEL_NAME}_curves.png`.")
-setup = setup_text(main["setup"])
-if setup:
-    st.caption("Training setup: " + setup)
-
-st.subheader("6. Grad-CAM Examples")
-
-
-def show_cams(paths):
-    cols = st.columns(3)
-    for i, path in enumerate(paths):
-        label = path.stem.replace("gradcam_", "", 1).replace("_", " ")
-        with cols[i % 3]:
-            st.image(str(path), caption=label)
-
-
-cams = sorted(FIG_DIR.glob("gradcam*.png"))
-if cams:
-    correct = [p for p in cams if p.stem.endswith("_correct")]
-    wrong = [p for p in cams if "_predicted_as_" in p.stem]
-    other = [p for p in cams if p not in correct and p not in wrong]
-    if correct:
-        st.markdown("**Correct predictions**")
-        show_cams(correct)
-    if wrong:
-        st.markdown("**Wrong predictions**")
-        show_cams(wrong)
-    if other:
-        st.markdown("**Other examples**")
-        show_cams(other)
-    st.caption("The highlighted areas show where the model looked when it made "
-               "its decision. Wrong predictions help explain which classes "
-               "get confused.")
-else:
-    waiting("Grad-CAM examples", "Save images named `gradcam_*.png` in "
-            "`docs/figures/`. Include some wrong predictions.")
-
-st.subheader("7. Limitations")
-st.info(
-    "- The **normal road** class was generated from unlabeled areas of the "
-    "dataset images, so it may not represent all normal roads.\n"
-    "- Classes with few images have less reliable scores.\n"
-    "- Results come from one dataset and may not hold for other cities, "
-    "cameras, or lighting."
-)
