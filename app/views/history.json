@@ -27,5 +27,92 @@
       ]
     ],
     "action": "An open manhole is a safety hazard. Report it promptly."
+  },
+  {
+    "id": "5243e8763230464dba754bf63784823d",
+    "time": "2026-11-30 21:20:31",
+    "file_name": "water-filled-pothole_test (for test 2).jpg",
+    "confidence": 99.9,
+    "labels": [
+      "water-filled_pothole"
+    ],
+    "status": "OK",
+    "image": "5243e8763230464dba754bf63784823d.jpg",
+    "recognized": true,
+    "best_guess": "water-filled_pothole",
+    "threshold": 60.0,
+    "top3": [
+      [
+        "water-filled_pothole",
+        99.9
+      ],
+      [
+        "open_manhole",
+        0.1
+      ],
+      [
+        "pothole",
+        0.0
+      ]
+    ],
+    "action": "The depth is hidden by the water. Treat it like a pothole and consider reporting it."
+  },
+  {
+    "id": "1daee167054945d0acbd6196a4681ccf",
+    "time": "2026-11-30 21:20:31",
+    "file_name": "open-manhole_test.jpg",
+    "confidence": 100.0,
+    "labels": [
+      "open_manhole"
+    ],
+    "status": "OK",
+    "image": "1daee167054945d0acbd6196a4681ccf.jpg",
+    "recognized": true,
+    "best_guess": "open_manhole",
+    "threshold": 60.0,
+    "top3": [
+      [
+        "open_manhole",
+        100.0
+      ],
+      [
+        "water-filled_pothole",
+        0.0
+      ],
+      [
+        "pothole",
+        0.0
+      ]
+    ],
+    "action": "An open manhole is a safety hazard. Report it promptly."
+  },
+  {
+    "id": "efc8e40f92bf4718a3939cebb3126177",
+    "time": "2026-11-30 21:20:31",
+    "file_name": "damaged_asphalt_test (for test 2).jpg",
+    "confidence": 37.1,
+    "labels": [
+      "Not recognized"
+    ],
+    "status": "Needs review",
+    "image": "efc8e40f92bf4718a3939cebb3126177.jpg",
+    "recognized": false,
+    "best_guess": "damaged_asphalt",
+    "threshold": 60.0,
+    "top3": [
+      [
+        "damaged_asphalt",
+        37.1
+      ],
+      [
+        "pothole",
+        33.2
+      ],
+      [
+        "water-filled_pothole",
+        18.6
+      ]
+    ],
+    "action": null
   }
 ]
