@@ -17,8 +17,7 @@ Mendeley Data: https://data.mendeley.com/datasets/c43y93xswd/1
 
 ## Pipeline
 
-| Stage | What | Where | Status |
-|---|---|---|---|
+
 | 0 | Data understanding | `notebooks/01_data_cleaning.ipynb` | Ready |
 | 1 | Cleaning (CV): corrupt files, duplicates, quality flags, split, resize 
 | 2 | Algorithm: baseline CNN + transfer learning (MobileNetV2 / EfficientNetB0) |
@@ -30,28 +29,6 @@ Mendeley Data: https://data.mendeley.com/datasets/c43y93xswd/1
 Textbook mapping (Data Processing Chain / DW architecture):
 data source -> transformation (cleaning) -> data mart (split folders) -> data mining (CNN) -> visualization (app).
 
-
-
-## Team
-
-| Member | Role | Branch prefix |
-|---|---|---|
-| _Name 1_ | Data cleaning (Stage 0-1) | `feature/data-*` |
-| _Name 2_ | Models (Stage 2-3) | `feature/model-*` |
-| _Name 3_ | App (Stage 4) | `feature/app-*` |
-| _Name 4_ | Documentation / paper | `docs/*` |
-
-## Results
-Validation set (452 crops) unless noted. The test set (384 crops) was used once, for the final model only. Expect about ±3 points of uncertainty on validation accuracy and about ±5 on test.
-
-| Model | Accuracy | Macro F1 | Notes |
-|---|---|---|---|
-| Baseline CNN (validation) | 0.325 | 0.339 | Underfitting. The normal class was almost never predicted. |
-| MobileNetV2, fine-tuned (validation) | 0.575 | 0.598 | |
-| EfficientNetB0, fine-tuned (validation) | 0.628 | 0.646 | Chosen model |
-| **EfficientNetB0 (test)** | **0.609** | **0.652** | Final result. Open manhole: 9 of 11 found. |
-
-An earlier split that did not keep copies of one photo together gave near-perfect scores. Those runs are invalid, and all numbers above come from the corrected split.
 
 ## Streamlit Setup Guide
 
