@@ -17,9 +17,8 @@ Mendeley Data: https://data.mendeley.com/datasets/c43y93xswd/1
 
 ## Pipeline
 
-
 | 0 | Data understanding | `notebooks/01_data_cleaning.ipynb` | Ready |
-| 1 | Cleaning (CV): corrupt files, duplicates, quality flags, split, resize 
+| 1 | Cleaning (CV): corrupt files, duplicates, quality flags, split, resize |
 | 2 | Algorithm: baseline CNN + transfer learning (MobileNetV2 / EfficientNetB0) |
 | 3 | Training, testing, evaluation, Grad-CAM |
 | 4 | Choose Final Model: EfficientNetb0 |
