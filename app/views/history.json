@@ -114,5 +114,34 @@
       ]
     ],
     "action": null
+  },
+  {
+    "id": "e9340b4ca7d34b61ba1b13dff2b95cf5",
+    "time": "2026-12-02 15:06:58",
+    "file_name": "damagedAsphalt_test 3.jpg",
+    "confidence": 61.4,
+    "labels": [
+      "crack"
+    ],
+    "status": "OK",
+    "image": "e9340b4ca7d34b61ba1b13dff2b95cf5.jpg",
+    "recognized": true,
+    "best_guess": "crack",
+    "threshold": 60.0,
+    "top3": [
+      [
+        "crack",
+        61.4
+      ],
+      [
+        "damaged_asphalt",
+        26.7
+      ],
+      [
+        "normal",
+        4.5
+      ]
+    ],
+    "action": "Cracks can be monitored. Report them if they are wide or spreading."
   }
 ]
