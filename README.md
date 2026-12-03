@@ -20,43 +20,17 @@ Mendeley Data: https://data.mendeley.com/datasets/c43y93xswd/1
 | Stage | What | Where | Status |
 |---|---|---|---|
 | 0 | Data understanding | `notebooks/01_data_cleaning.ipynb` | Ready |
-| 1 | Cleaning (CV): corrupt files, duplicates, quality flags, split, resize | `notebooks/01_data_cleaning.ipynb` | Ready |
-| 2 | Algorithm: baseline CNN + transfer learning (MobileNetV2 / EfficientNetB0) | `notebooks/02_*`, `03_*` | Done |
-| 3 | Training, testing, evaluation, Grad-CAM | same notebooks | Done |
-| 4 | Results system (Streamlit app, CNN image classifier) | `app/` | In progress |
+| 1 | Cleaning (CV): corrupt files, duplicates, quality flags, split, resize 
+| 2 | Algorithm: baseline CNN + transfer learning (MobileNetV2 / EfficientNetB0) |
+| 3 | Training, testing, evaluation, Grad-CAM |
+| 4 | Choose Final Model: EfficientNetb0 |
+| 5 | Results system (Streamlit app, CNN image classifier) |
+| 6 | System Testing |
 
 Textbook mapping (Data Processing Chain / DW architecture):
 data source -> transformation (cleaning) -> data mart (split folders) -> data mining (CNN) -> visualization (app).
 
-## Repository structure
-```
-road-surface-classification/
-├── notebooks/            Colab notebooks (one owner per notebook)
-├── src/                  Reusable Python code (config, helpers)
-├── app/                  Streamlit app (Stage 4)
-├── docs/
-│   ├── SETUP_GUIDE.md    START HERE: setup for new teammates
-│   ├── PROJECT_PLAN.md   Stages, tasks, timeline
-│   ├── data_reports/     Small outputs: splits.csv, cleaning_summary.json
-│   └── figures/          Charts and images used in the paper
-├── CONTRIBUTING.md       How we work with Git (branches, PRs)
-├── requirements.txt      Local installs only
-└── .gitignore
-```
 
-## Quick start
-1. Read [docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md) and finish the setup checklist.
-2. Read [CONTRIBUTING.md](CONTRIBUTING.md) before making your first commit.
-3. Open `notebooks/01_data_cleaning.ipynb` in Google Colab and run it top to bottom, or load the shared processed dataset from Drive.
-
-## Golden rules
-1. **Code on GitHub, data on Google Drive.** Never commit images, zips, or models.
-2. **`SEED = 42`, always.** Everyone uses the same split so results are comparable.
-3. **Everyone uses the same `processed_dataset.zip`** from the shared Drive folder.
-4. **Split before augmenting.** Augmentation is for the training set only.
-5. **Never commit directly to `main`.** Use a branch and a Pull Request.
-6. **Test set is used once**, at the very end, for final evaluation.
-7. **Clear notebook outputs** before committing.
 
 ## Team
 
@@ -176,7 +150,7 @@ pip install -r requirements.txt
 
 cd app
 
-streamlit run main.py
+streamlit run main.py or streamlit run app/main.py
 Notes
 Always activate .venv before running the application.
 Use Python 3.10 to 3.13 (TensorFlow does not officially support 3.14).
